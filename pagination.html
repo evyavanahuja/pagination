@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam's Profile Website</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Navigation Styles */
+        nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+        nav button {
+            text-decoration: none;
+            color: #fff;
+            background-color: #3498db;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        nav button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Page Visibility Rules */
+        .page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+
+        /* List Formatting */
+        ul { 
+            list-style-type: none; 
+            padding: 0; 
+        }
+        li {
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        /* Specific Page Themes */
+        #home-page { text-align: center; }
+        
+        #hobbies-page h1 { color: #27ae60; text-align: center; }
+        #hobbies-page li {
+            background: #e8f8f5;
+            border-left: 5px solid #27ae60;
+        }
+
+        #interests-page h1 { color: #8e44ad; text-align: center; }
+        #interests-page li {
+            background: #f3e5f5;
+            border-left: 5px solid #8e44ad;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Persistent Navigation Bar -->
+        <nav>
+            <button onclick="showPage('home-page')">Home</button>
+            <button onclick="showPage('hobbies-page')">Hobbies</button>
+            <button onclick="showPage('interests-page')">Interests</button>
+        </nav>
+
+        <!-- HOME PAGE SECTION -->
+        <div id="home-page" class="page active">
+            <h1>Welcome to Sam's World! 👋</h1>
+            <p>Hi! I'm Sam. Use the navigation buttons above to explore what keeps me busy and what I love learning about.</p>
+        </div>
+
+        <!-- HOBBIES PAGE SECTION -->
+        <div id="hobbies-page" class="page">
+            <h1>My Active Hobbies 🛠️</h1>
+            <p>These are the hands-on activities I regularly practice and spend my free time doing:</p>
+            <ul>
+                <li>箱 <strong>Skateboarding:</strong> Practicing street tricks and cruising at the local park.</li>
+                <li>🎨 <strong>Digital Illustration:</strong> Drawing character art and sci-fi landscapes on my tablet.</li>
+                <li>🍳 <strong>Baking Bread:</strong> Perfecting sourdough loaves and experimenting with pastries.</li>
+            </ul>
+        </div>
+
+        <!-- INTERESTS PAGE SECTION -->
+        <div id="interests-page" class="page">
+            <h1>My General Interests 🧠</h1>
+            <p>These are the topics I love researching, reading about, and following online:</p>
+            <ul>
+                <li>🌌 <strong>Deep Space Exploration:</strong> Following Mars rover missions and nebula photography.</li>
+                <li>🏛️ <strong>Ancient History:</strong> Listening to podcasts about Rome, Egypt, and lost civilizations.</li>
+                <li>🏎️ <strong>Formula 1 Racing:</strong> Tracking team strategies and engineering advancements.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript to Handle Page Switching -->
+    <script>
+        function showPage(pageId) {
+            // Hide all sections with the class 'page'
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show the specific page section requested
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
